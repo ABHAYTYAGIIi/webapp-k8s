@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongo-service
+spec:
+  selector:
+    app: mongo
+  ports:
+    - protocol: TCP
+      port: 27017        # Service port exposed inside the cluster
+      targetPort: 27017  # Port MongoDB container listens on
+  type: ClusterIP       # Default service type, accessible only inside the cluster
+

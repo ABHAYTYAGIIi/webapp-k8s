@@ -1,0 +1,18 @@
+FROM node:18-alpine
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm ci --only=production
+
+COPY . .
+
+EXPOSE 3000
+
+ENV MONGO_URL="mongodb://mongo-service:27017/myapp"
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD wget -qO- --tries=1 --timeout=2 http://127.0.0.1:3000/healthz || exit 1
+
+CMD ["node", "server.mjs"]
+
